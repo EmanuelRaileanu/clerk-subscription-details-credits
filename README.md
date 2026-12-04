@@ -2,18 +2,18 @@
 
 Minimal reproduction of a Clerk Billing display bug: when a user has account credit, the subscription details drawer still shows the plan's full price as **Next payment amount**. The UserProfile **Billing** tab does the same in its Overview, directly above the **Account credits** balance.
 
-Clerk's [account credits guide](https://clerk.com/docs/guides/billing/account-credits) says credits "are automatically applied whenever Clerk creates an eligible charge, such as a subscription renewal". So in the screenshots below, with a $4.99/month plan and $1.15 of credit, the next payment is $3.84.
+Clerk's [account credits guide](https://clerk.com/docs/guides/billing/account-credits) says credits "are automatically applied whenever Clerk creates an eligible charge, such as a subscription renewal". So in the screenshots below, with a $6.99/month plan and $1.61 of credit, the next payment is $5.38.
 
 | Subscription details drawer | UserProfile → Billing |
 | :-: | :-: |
-| <img src="screenshots/drawer.png" width="300" alt="Next payment amount USD $4.99"> | <img src="screenshots/billing.png" width="520" alt="Overview $4.99, Account credits $1.15"> |
-| Next payment amount: USD $4.99 | Overview: $4.99, above Account credits: $1.15 |
+| <img src="screenshots/drawer.png" width="300" alt="Next payment amount USD $6.99"> | <img src="screenshots/billing.png" width="520" alt="Overview $6.99, Account credits $1.61"> |
+| Next payment amount: USD $6.99 | Overview: $6.99, above Account credits: $1.61 |
 
 Versions: `@clerk/nextjs` 7.11.0, which loads `@clerk/clerk-js` 6.50.1 and `@clerk/ui` 1.47.2 (the latest), Next.js 16.5.0 and React 19.3.1.
 
 ## Steps
 
-1. In a Clerk application with Billing enabled, create a user plan with a monthly price (here: Pro, $4.99/month).
+1. In a Clerk application with Billing enabled, create a user plan with a monthly price (here: Pro, $6.99/month).
 2. `cp .env.example .env.local` and set `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`. That's the only key the app needs: every component it uses runs in the browser.
 3. `pnpm install && pnpm dev`, then open http://localhost:3000.
 4. Sign in and subscribe to the monthly plan in the pricing table, with a test card.
@@ -23,7 +23,7 @@ Versions: `@clerk/nextjs` 7.11.0, which loads `@clerk/clerk-js` 6.50.1 and `@cle
    curl -X POST "https://api.clerk.com/v1/users/$USER_ID/billing/credits" \
      -H "Authorization: Bearer $CLERK_SECRET_KEY" \
      -H "Content-Type: application/json" \
-     -d '{"amount": 115, "currency": "USD", "action": "increase", "idempotency_key": "repro-1"}'
+     -d '{"amount": 161, "currency": "USD", "action": "increase", "idempotency_key": "repro-1"}'
    ```
 
 6. Reload and press **Open subscription details**: *Next payment amount* is the full price.
@@ -31,7 +31,7 @@ Versions: `@clerk/nextjs` 7.11.0, which loads `@clerk/clerk-js` 6.50.1 and `@cle
 
 ## Expected
 
-Both show what will be charged at the next payment ($3.84 here), or the price, a credit line and the amount due.
+Both show what will be charged at the next payment ($5.38 here), or the price, a credit line and the amount due.
 
 ## Actual
 
