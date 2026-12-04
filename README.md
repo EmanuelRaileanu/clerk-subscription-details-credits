@@ -6,7 +6,7 @@ Clerk's [account credits guide](https://clerk.com/docs/guides/billing/account-cr
 
 | Subscription details drawer | UserProfile → Billing |
 | :-: | :-: |
-| <img src="screenshots/drawer.png" width="300" alt="Next payment amount USD $6.99"> | <img src="screenshots/billing.png" width="520" alt="Overview $6.99, Account credits $1.61"> |
+| <img src="screenshots/drawer-699-credit-161.png" width="300" alt="Next payment amount USD $6.99"> | <img src="screenshots/billing-699-credit-161.png" width="520" alt="Overview $6.99, Account credits $1.61"> |
 | Next payment amount: USD $6.99 | Overview: $6.99, above Account credits: $1.61 |
 
 Versions: `@clerk/nextjs` 7.11.0, which loads `@clerk/clerk-js` 6.50.1 and `@clerk/ui` 1.47.2 (the latest), Next.js 16.5.0 and React 19.3.1.
